@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunny Maths Tutor – Online Maths Tutoring for KS2 & KS3</title>
+
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Fonts: Nunito for headings, Lato for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR
+       Sticks to the top; logo on the left, nav links on the right.
+       On mobile the links collapse into a hamburger menu.
+  ============================================================ -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <!-- Site logo / brand -->
+      <a href="#hero" class="navbar__logo">
+        <span class="logo-sun">☀️</span> Sunny Maths Tutor
+      </a>
+
+      <!-- Hamburger button (visible on mobile only) -->
+      <button class="navbar__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Navigation links -->
+      <nav class="navbar__nav" id="nav-menu">
+        <a href="#about"    class="nav-link">About</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#faq"      class="nav-link">FAQ</a>
+        <a href="#contact"  class="nav-link cta-link">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       Big headline, sub-text, and a call-to-action button.
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="hero__eyebrow">Online Maths Tutoring · KS2 &amp; KS3</p>
+        <h1 class="hero__headline">
+          Helping your child <span class="highlight">love maths</span>,<br />
+          one lesson at a time.
+        </h1>
+        <p class="hero__sub">
+          Friendly, patient, and results-driven online tutoring tailored to your child's
+          needs — from the comfort of your home.
+        </p>
+        <a href="#contact" class="btn btn--primary">Book a Free Chat</a>
+      </div>
+
+      <!-- Decorative card that floats beside the headline -->
+      <div class="hero__card" aria-hidden="true">
+        <div class="stat-card">
+          <span class="stat-card__icon">🎉</span>
+          <strong>95%</strong> of students improve their confidence in just 4 weeks
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__icon">📅</span>
+          Flexible scheduling — evenings &amp; weekends available
+        </div>
+        <div class="stat-card">
+          <span class="stat-card__icon">💻</span>
+          Learn live via Zoom — no travel needed
+        </div>
+      </div>
+    </div>
+
+    <!-- Decorative wave that leads into the next section -->
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fff"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT SECTION
+       Short bio / trust-building copy for parents.
+  ============================================================ -->
+  <section class="about section" id="about">
+    <div class="container about__inner">
+
+      <!-- Emoji avatar placeholder -->
+      <div class="about__avatar" aria-hidden="true">
+        <span>👩‍🏫</span>
+      </div>
+
+      <div class="about__text">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Hi, I'm Sarah — your child's new maths cheerleader!</h2>
+        <p>
+          I'm a qualified primary and secondary school teacher with over 10 years of
+          experience helping children aged 7–14 build real confidence in maths.
+          I believe every child <em>can</em> succeed — they just need the right
+          support, patience, and a bit of fun along the way.
+        </p>
+        <p>
+          My lessons are relaxed, encouraging, and completely tailored to your child.
+          Whether they're struggling with fractions or racing ahead and need an extra
+          challenge, I'll meet them exactly where they are.
+        </p>
+        <ul class="about__badges">
+          <li>✅ Qualified Teacher (QTS)</li>
+          <li>✅ Enhanced DBS Checked</li>
+          <li>✅ 10+ Years Experience</li>
+          <li>✅ 50+ Happy Families</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES SECTION
+       Cards outlining what's on offer.
+  ============================================================ -->
+  <section class="services section section--tinted" id="services">
+    <div class="container">
+      <p class="section-label">What I Offer</p>
+      <h2 class="section-title">Tutoring packages designed for your child</h2>
+      <p class="section-intro">
+        All sessions are delivered live online via Zoom, with an interactive whiteboard
+        so your child can write, draw, and solve problems in real time.
+      </p>
+
+      <!-- Three service cards -->
+      <div class="cards-grid">
+
+        <div class="card">
+          <div class="card__icon">🔢</div>
+          <h3>KS2 Maths (Ages 7–11)</h3>
+          <p>
+            Building strong foundations in number, fractions, geometry, and problem
+            solving — perfectly aligned with the National Curriculum.
+          </p>
+          <ul class="card__list">
+            <li>Times tables &amp; number bonds</li>
+            <li>Fractions, decimals &amp; percentages</li>
+            <li>Shape, space &amp; measure</li>
+            <li>SATs preparation</li>
+          </ul>
+        </div>
+
+        <div class="card card--featured">
+          <div class="card__badge">Most Popular</div>
+          <div class="card__icon">📐</div>
+          <h3>KS3 Maths (Ages 11–14)</h3>
+          <p>
+            Bridging the gap between primary and GCSE maths, building confidence
+            for the crucial secondary school years.
+          </p>
+          <ul class="card__list">
+            <li>Algebra &amp; equations</li>
+            <li>Ratios &amp; proportions</li>
+            <li>Statistics &amp; probability</li>
+            <li>End-of-year exam prep</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__icon">🧑‍🤝‍🧑</div>
+          <h3>Exam Booster (Intensive)</h3>
+          <p>
+            Short, focused revision programmes ahead of SATs, Year 6 assessments,
+            or KS3 end-of-year exams.
+          </p>
+          <ul class="card__list">
+            <li>Targeted gap analysis</li>
+            <li>Past paper practice</li>
+            <li>Test technique tips</li>
+            <li>Weekly progress updates</li>
+          </ul>
+        </div>
+
+      </div><!-- /.cards-grid -->
+
+      <!-- Pricing note -->
+      <p class="pricing-note">
+        💰 <strong>£30 per hour-long session.</strong>
+        Block bookings of 4+ sessions receive a 10% discount.
+        <a href="#contact">Ask me about availability →</a>
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FAQ SECTION
+       Accordion-style — JavaScript toggles open/close.
+  ============================================================ -->
+  <section class="faq section" id="faq">
+    <div class="container">
+      <p class="section-label">FAQ</p>
+      <h2 class="section-title">Questions parents often ask</h2>
+
+      <div class="faq-list">
+
+        <!-- Each .faq-item is toggled by script.js -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How do online lessons work?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sessions are held over Zoom, which is free and easy to use on a laptop,
+              tablet, or desktop. I use a shared interactive whiteboard so your child
+              can work through problems in real time — just like a face-to-face lesson,
+              but from home!
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How many sessions will my child need?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Every child is different. After an initial free chat, I'll give you an
+              honest assessment. Many families book weekly sessions throughout the
+              school year, while others prefer a short intensive block before exams.
+              There's no pressure and no minimum commitment.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What if my child is already doing well — can tutoring still help?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Absolutely! Many of my students are capable learners who simply want to
+              deepen their understanding, tackle extension problems, or get a head start
+              on the next year's curriculum. Tutoring isn't just for those who are
+              struggling — it's for any child who wants to grow.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            How do I pay?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Payment is by bank transfer before each session (or block of sessions).
+              I'll send you a simple invoice after each booking is confirmed.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            What is your cancellation policy?
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Life happens! I just ask for 24 hours' notice if you need to cancel or
+              reschedule. Sessions cancelled with less notice are charged at 50%,
+              except in genuine emergencies.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /.faq-list -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT / ENQUIRY SECTION
+       Simple form — script.js handles the submit feedback.
+  ============================================================ -->
+  <section class="contact section section--tinted" id="contact">
+    <div class="container contact__inner">
+
+      <div class="contact__text">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title">Ready to get started? Let's chat!</h2>
+        <p>
+          Send me a quick message and I'll get back to you within 24 hours.
+          The first chat is completely free — no obligation at all.
+        </p>
+        <ul class="contact__details">
+          <li>📧 hello@sunnymathstutor.co.uk</li>
+          <li>📞 07700 900 123</li>
+          <li>🕐 Mon–Fri 9am–7pm · Sat 9am–1pm</li>
+        </ul>
+      </div>
+
+      <!-- Enquiry form -->
+      <form class="contact__form" id="contact-form" novalidate>
+
+        <div class="form-group">
+          <label for="parent-name">Your name *</label>
+          <input type="text" id="parent-name" name="parent-name"
+                 placeholder="e.g. Jane Smith" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email"
+                 placeholder="e.g. jane@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="child-year">Child's school year</label>
+          <select id="child-year" name="child-year">
+            <option value="">-- Please select --</option>
+            <option value="y3">Year 3</option>
+            <option value="y4">Year 4</option>
+            <option value="y5">Year 5</option>
+            <option value="y6">Year 6 (SATs year)</option>
+            <option value="y7">Year 7</option>
+            <option value="y8">Year 8</option>
+            <option value="y9">Year 9</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Tell me a little about what you're looking for</label>
+          <textarea id="message" name="message" rows="4"
+                    placeholder="e.g. My daughter is in Year 5 and finds fractions tricky…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">
+          Send My Enquiry ✉️
+        </button>
+
+        <!-- Success / error message shown by script.js -->
+        <div class="form-feedback" id="form-feedback" aria-live="polite"></div>
+
+      </form>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__brand">☀️ Sunny Maths Tutor</p>
+      <p class="footer__copy">
+        © <span id="footer-year"></span> Sunny Maths Tutor. All rights reserved.
+      </p>
+      <p class="footer__legal">
+        Qualified Teacher (QTS) · Enhanced DBS Checked · Based in the UK
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- Link to our JavaScript file (placed at the end of body so the HTML loads first) -->
+  <script src="script.js"></script>
+
+</body>
+</html>
