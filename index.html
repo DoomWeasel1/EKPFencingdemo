@@ -1,380 +1,462 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sunny Maths Tutor – Online Maths Tutoring for KS2 & KS3</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EKP Fencing | Premium Fencing Specialists in Kent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c5a059; /* Gold/Bronze accent */
+            --bg-dark: #0f172a; /* Deep Navy */
+            --bg-card: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --white: #ffffff;
+            --radius: 12px;
+            --section-spacing: 100px;
+        }
 
-  <!-- Link to our stylesheet -->
-  <link rel="stylesheet" href="style.css" />
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <!-- Google Fonts: Nunito for headings, Lato for body text -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-color: #000;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/BXpHDQWS/1516D0F0-0F38-492E-8E49-B20F7215A0B6.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Lightened overlay for better image visibility */
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.7));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 850px;
+            /* Added text shadow for extra punch against lighter background */
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(197, 160, 89, 0.9); /* More solid for contrast */
+            border: 1px solid var(--primary);
+            color: #000;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: none;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--white); /* Brightened from muted to stay visible */
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 18px 36px;
+            border-radius: var(--radius);
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--white);
+            color: var(--white);
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--bg-dark);
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            padding: 40px 0;
+            background: var(--bg-card);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .trust-item {
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .trust-item span {
+            color: var(--primary);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Value Gap */
+        .value-gap {
+            padding: var(--section-spacing) 0;
+            background: #0a0f1d;
+        }
+
+        .gap-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .gap-img {
+            height: 500px;
+            background-image: url('https://i.postimg.cc/nC2B7c8c/F08684A5-92F3-4D09-8C69-389A627DA3B8.png');
+            background-size: cover;
+            background-position: center;
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .gap-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .gap-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* Services */
+        .services {
+            padding: var(--section-spacing) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            padding: 0;
+            border-radius: var(--radius);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .service-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* FAQ */
+        .faq {
+            padding: var(--section-spacing) 0;
+            background: #0a0f1d;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            padding: 25px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+        }
+
+        .faq-item h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: var(--section-spacing) 0;
+            text-align: center;
+            background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.8)), url('https://i.postimg.cc/BXpHDQWS/1516D0F0-0F38-492E-8E49-B20F7215A0B6.png');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Sticky WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            fill: white;
+        }
+
+        @media (max-width: 768px) {
+            .gap-content { grid-template-columns: 1fr; }
+            .gap-img { height: 300px; }
+            .section-spacing { --section-spacing: 60px; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- ============================================================
-       NAVIGATION BAR
-       Sticks to the top; logo on the left, nav links on the right.
-       On mobile the links collapse into a hamburger menu.
-  ============================================================ -->
-  <header class="navbar">
-    <div class="container navbar__inner">
-      <!-- Site logo / brand -->
-      <a href="#hero" class="navbar__logo">
-        <span class="logo-sun">☀️</span> Sunny Maths Tutor
-      </a>
-
-      <!-- Hamburger button (visible on mobile only) -->
-      <button class="navbar__hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <!-- Navigation links -->
-      <nav class="navbar__nav" id="nav-menu">
-        <a href="#about"    class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#faq"      class="nav-link">FAQ</a>
-        <a href="#contact"  class="nav-link cta-link">Get in Touch</a>
-      </nav>
-    </div>
-  </header>
-
-
-  <!-- ============================================================
-       HERO SECTION
-       Big headline, sub-text, and a call-to-action button.
-  ============================================================ -->
-  <section class="hero" id="hero">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <p class="hero__eyebrow">Online Maths Tutoring · KS2 &amp; KS3</p>
-        <h1 class="hero__headline">
-          Helping your child <span class="highlight">love maths</span>,<br />
-          one lesson at a time.
-        </h1>
-        <p class="hero__sub">
-          Friendly, patient, and results-driven online tutoring tailored to your child's
-          needs — from the comfort of your home.
-        </p>
-        <a href="#contact" class="btn btn--primary">Book a Free Chat</a>
-      </div>
-
-      <!-- Decorative card that floats beside the headline -->
-      <div class="hero__card" aria-hidden="true">
-        <div class="stat-card">
-          <span class="stat-card__icon">🎉</span>
-          <strong>95%</strong> of students improve their confidence in just 4 weeks
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <span class="status-badge">Available for Projects in Kent</span>
+            <h1>Premier Boundary Protection & Fencing in Kent</h1>
+            <p>Restore your privacy and secure your home with high-quality workmanship from EKP Fencing. Professional, efficient, and built to last.</p>
+            <div class="btn-group">
+                <a href="https://wa.me/447983778211?text=Hi%20I%20would%20like%20to%20check%20availability" class="btn btn-primary">
+                    Message via WhatsApp
+                </a>
+                <a href="mailto:ekpfencing@gmail.com" class="btn btn-secondary">
+                    Email for a Quote
+                </a>
+            </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-card__icon">📅</span>
-          Flexible scheduling — evenings &amp; weekends available
+    </section>
+
+    <section class="trust-bar">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <span>Quality Assured</span>
+                    5-Star Rated Service (8 Reviews)
+                </div>
+                <div class="trust-item">
+                    <span>Local Specialists</span>
+                    Kent's Trusted Installers
+                </div>
+                <div class="trust-item">
+                    <span>Safety First</span>
+                    Fully Insured & Guaranteed
+                </div>
+                <div class="trust-item">
+                    <span>Ethos</span>
+                    Professional & Friendly Team
+                </div>
+            </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-card__icon">💻</span>
-          Learn live via Zoom — no travel needed
+    </section>
+
+    <section class="value-gap">
+        <div class="container">
+            <div class="gap-content">
+                <div class="gap-img"></div>
+                <div class="gap-text">
+                    <h2>Is your garden truly private?</h2>
+                    <p>Broken boundaries and leaning panels aren't just an eyesore—they are a security risk to your home and a safety hazard for pets and children.</p>
+                    <p>At EKP Fencing, we specialise in <strong>storm-resistant</strong> installations that enhance your garden's privacy while creating a solid perimeter you can rely on for years to come.</p>
+                    <p>Stop worrying about the next wind gust and start enjoying your outdoor space again.</p>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Decorative wave that leads into the next section -->
-    <div class="wave-divider" aria-hidden="true">
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#fff"/>
-      </svg>
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       ABOUT SECTION
-       Short bio / trust-building copy for parents.
-  ============================================================ -->
-  <section class="about section" id="about">
-    <div class="container about__inner">
-
-      <!-- Emoji avatar placeholder -->
-      <div class="about__avatar" aria-hidden="true">
-        <span>👩‍🏫</span>
-      </div>
-
-      <div class="about__text">
-        <p class="section-label">About Me</p>
-        <h2 class="section-title">Hi, I'm Sarah — your child's new maths cheerleader!</h2>
-        <p>
-          I'm a qualified primary and secondary school teacher with over 10 years of
-          experience helping children aged 7–14 build real confidence in maths.
-          I believe every child <em>can</em> succeed — they just need the right
-          support, patience, and a bit of fun along the way.
-        </p>
-        <p>
-          My lessons are relaxed, encouraging, and completely tailored to your child.
-          Whether they're struggling with fractions or racing ahead and need an extra
-          challenge, I'll meet them exactly where they are.
-        </p>
-        <ul class="about__badges">
-          <li>✅ Qualified Teacher (QTS)</li>
-          <li>✅ Enhanced DBS Checked</li>
-          <li>✅ 10+ Years Experience</li>
-          <li>✅ 50+ Happy Families</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       SERVICES SECTION
-       Cards outlining what's on offer.
-  ============================================================ -->
-  <section class="services section section--tinted" id="services">
-    <div class="container">
-      <p class="section-label">What I Offer</p>
-      <h2 class="section-title">Tutoring packages designed for your child</h2>
-      <p class="section-intro">
-        All sessions are delivered live online via Zoom, with an interactive whiteboard
-        so your child can write, draw, and solve problems in real time.
-      </p>
-
-      <!-- Three service cards -->
-      <div class="cards-grid">
-
-        <div class="card">
-          <div class="card__icon">🔢</div>
-          <h3>KS2 Maths (Ages 7–11)</h3>
-          <p>
-            Building strong foundations in number, fractions, geometry, and problem
-            solving — perfectly aligned with the National Curriculum.
-          </p>
-          <ul class="card__list">
-            <li>Times tables &amp; number bonds</li>
-            <li>Fractions, decimals &amp; percentages</li>
-            <li>Shape, space &amp; measure</li>
-            <li>SATs preparation</li>
-          </ul>
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Bespoke Fencing Solutions</h2>
+                <p>Tailored to your property's specific needs.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://i.postimg.cc/GHKGYh03/3329B8A3-CF66-4FE4-A343-9CD25183190B.png');"></div>
+                    <div class="service-content">
+                        <h3>Residential Fencing</h3>
+                        <p>High-quality panel, feather-edge, and picket fencing designed for aesthetic appeal and long-term boundary protection.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://i.postimg.cc/vchf98Jv/B8429DF6-FEBB-4ACE-838E-38B032F31775.png');"></div>
+                    <div class="service-content">
+                        <h3>Custom Gates</h3>
+                        <p>Hand-crafted side and driveway gates that provide pet-safe security and a premium entrance to your home.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img" style="background-image: url('https://i.postimg.cc/hfsTxPFS/D632B381-2C23-4493-ABD9-C9D41A3A327F.png');"></div>
+                    <div class="service-content">
+                        <h3>Storm Damage & Repairs</h3>
+                        <p>Efficient and durable repair services to fix broken posts and fallen panels before they lead to further damage.</p>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="card card--featured">
-          <div class="card__badge">Most Popular</div>
-          <div class="card__icon">📐</div>
-          <h3>KS3 Maths (Ages 11–14)</h3>
-          <p>
-            Bridging the gap between primary and GCSE maths, building confidence
-            for the crucial secondary school years.
-          </p>
-          <ul class="card__list">
-            <li>Algebra &amp; equations</li>
-            <li>Ratios &amp; proportions</li>
-            <li>Statistics &amp; probability</li>
-            <li>End-of-year exam prep</li>
-          </ul>
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h4>How long does a typical installation take?</h4>
+                    <p>Most residential projects are completed within 1-3 days depending on the size and complexity of the terrain.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Which areas in Kent do you cover?</h4>
+                    <p>We serve the majority of Kent, providing local homeowners with efficient and friendly fencing solutions.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Do you offer free quotations?</h4>
+                    <p>Yes, we provide free, no-obligation site visits to assess your boundaries and provide an accurate quote.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="card">
-          <div class="card__icon">🧑‍🤝‍🧑</div>
-          <h3>Exam Booster (Intensive)</h3>
-          <p>
-            Short, focused revision programmes ahead of SATs, Year 6 assessments,
-            or KS3 end-of-year exams.
-          </p>
-          <ul class="card__list">
-            <li>Targeted gap analysis</li>
-            <li>Past paper practice</li>
-            <li>Test technique tips</li>
-            <li>Weekly progress updates</li>
-          </ul>
+    <section class="final-cta">
+        <div class="container">
+            <h2>Ready to Secure Your Property?</h2>
+            <p style="margin-bottom: 40px; color: var(--text-light);">Get a professional assessment and high-quality workmanship from EKP Fencing today.</p>
+            <div class="btn-group">
+                <a href="https://wa.me/447983778211?text=Hi%20I%20would%20like%20to%20check%20availability" class="btn btn-primary">WhatsApp Now</a>
+                <a href="mailto:ekpfencing@gmail.com" class="btn btn-secondary">Send an Email</a>
+            </div>
         </div>
+    </section>
 
-      </div><!-- /.cards-grid -->
-
-      <!-- Pricing note -->
-      <p class="pricing-note">
-        💰 <strong>£30 per hour-long session.</strong>
-        Block bookings of 4+ sessions receive a 10% discount.
-        <a href="#contact">Ask me about availability →</a>
-      </p>
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       FAQ SECTION
-       Accordion-style — JavaScript toggles open/close.
-  ============================================================ -->
-  <section class="faq section" id="faq">
-    <div class="container">
-      <p class="section-label">FAQ</p>
-      <h2 class="section-title">Questions parents often ask</h2>
-
-      <div class="faq-list">
-
-        <!-- Each .faq-item is toggled by script.js -->
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            How do online lessons work?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Sessions are held over Zoom, which is free and easy to use on a laptop,
-              tablet, or desktop. I use a shared interactive whiteboard so your child
-              can work through problems in real time — just like a face-to-face lesson,
-              but from home!
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            How many sessions will my child need?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Every child is different. After an initial free chat, I'll give you an
-              honest assessment. Many families book weekly sessions throughout the
-              school year, while others prefer a short intensive block before exams.
-              There's no pressure and no minimum commitment.
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            What if my child is already doing well — can tutoring still help?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Absolutely! Many of my students are capable learners who simply want to
-              deepen their understanding, tackle extension problems, or get a head start
-              on the next year's curriculum. Tutoring isn't just for those who are
-              struggling — it's for any child who wants to grow.
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            How do I pay?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Payment is by bank transfer before each session (or block of sessions).
-              I'll send you a simple invoice after each booking is confirmed.
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            What is your cancellation policy?
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-answer">
-            <p>
-              Life happens! I just ask for 24 hours' notice if you need to cancel or
-              reschedule. Sessions cancelled with less notice are charged at 50%,
-              except in genuine emergencies.
-            </p>
-          </div>
-        </div>
-
-      </div><!-- /.faq-list -->
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       CONTACT / ENQUIRY SECTION
-       Simple form — script.js handles the submit feedback.
-  ============================================================ -->
-  <section class="contact section section--tinted" id="contact">
-    <div class="container contact__inner">
-
-      <div class="contact__text">
-        <p class="section-label">Get in Touch</p>
-        <h2 class="section-title">Ready to get started? Let's chat!</h2>
-        <p>
-          Send me a quick message and I'll get back to you within 24 hours.
-          The first chat is completely free — no obligation at all.
-        </p>
-        <ul class="contact__details">
-          <li>📧 hello@sunnymathstutor.co.uk</li>
-          <li>📞 07700 900 123</li>
-          <li>🕐 Mon–Fri 9am–7pm · Sat 9am–1pm</li>
-        </ul>
-      </div>
-
-      <!-- Enquiry form -->
-      <form class="contact__form" id="contact-form" novalidate>
-
-        <div class="form-group">
-          <label for="parent-name">Your name *</label>
-          <input type="text" id="parent-name" name="parent-name"
-                 placeholder="e.g. Jane Smith" required />
-        </div>
-
-        <div class="form-group">
-          <label for="email">Email address *</label>
-          <input type="email" id="email" name="email"
-                 placeholder="e.g. jane@example.com" required />
-        </div>
-
-        <div class="form-group">
-          <label for="child-year">Child's school year</label>
-          <select id="child-year" name="child-year">
-            <option value="">-- Please select --</option>
-            <option value="y3">Year 3</option>
-            <option value="y4">Year 4</option>
-            <option value="y5">Year 5</option>
-            <option value="y6">Year 6 (SATs year)</option>
-            <option value="y7">Year 7</option>
-            <option value="y8">Year 8</option>
-            <option value="y9">Year 9</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="message">Tell me a little about what you're looking for</label>
-          <textarea id="message" name="message" rows="4"
-                    placeholder="e.g. My daughter is in Year 5 and finds fractions tricky…"></textarea>
-        </div>
-
-        <button type="submit" class="btn btn--primary btn--full">
-          Send My Enquiry ✉️
-        </button>
-
-        <!-- Success / error message shown by script.js -->
-        <div class="form-feedback" id="form-feedback" aria-live="polite"></div>
-
-      </form>
-
-    </div>
-  </section>
-
-
-  <!-- ============================================================
-       FOOTER
-  ============================================================ -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <p class="footer__brand">☀️ Sunny Maths Tutor</p>
-      <p class="footer__copy">
-        © <span id="footer-year"></span> Sunny Maths Tutor. All rights reserved.
-      </p>
-      <p class="footer__legal">
-        Qualified Teacher (QTS) · Enhanced DBS Checked · Based in the UK
-      </p>
-    </div>
-  </footer>
-
-
-  <!-- Link to our JavaScript file (placed at the end of body so the HTML loads first) -->
-  <script src="script.js"></script>
+    <a href="https://wa.me/447983778211?text=Hi%20I%20would%20like%20to%20check%20availability" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 32 32">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.733 5.475 2.022 7.775l-2.022 7.225 7.425-1.95c2.288 1.25 4.913 1.95 7.675 1.95 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.333c-2.45 0-4.733-0.65-6.708-1.783l-0.483-0.275-4.408 1.158 1.183-4.225-0.308-0.5c-1.225-1.992-1.942-4.342-1.942-6.858 0-7.358 5.975-13.333 13.333-13.333s13.333 5.975 13.333 13.333c0 7.358-5.975 13.333-13.333 13.333zM22.117 18.592c-0.333-0.167-1.967-0.967-2.267-1.075s-0.517-0.167-0.733 0.167c-0.217 0.333-0.842 1.075-1.033 1.3s-0.383 0.25-0.717 0.083c-0.333-0.167-1.408-0.517-2.683-1.658-0.992-0.883-1.658-1.975-1.858-2.308s-0.017-0.517 0.15-0.683c0.15-0.15 0.333-0.383 0.5-0.583s0.217-0.333 0.333-0.558c0.117-0.217 0.058-0.408-0.033-0.583s-0.733-1.767-1-2.417c-0.267-0.642-0.533-0.55-0.733-0.558s-0.417-0.008-0.642-0.008-0.583 0.083-0.883 0.417c-0.3 0.333-1.15 1.125-1.15 2.742s1.183 3.175 1.342 3.392c0.167 0.217 2.325 3.55 5.625 4.975 0.783 0.342 1.4 0.542 1.875 0.692 0.792 0.25 1.508 0.217 2.075 0.133 0.633-0.092 1.967-0.8 2.242-1.575s0.275-1.442 0.192-1.575c-0.083-0.142-0.308-0.225-0.642-0.392z"></path>
+        </svg>
+    </a>
 
 </body>
 </html>
